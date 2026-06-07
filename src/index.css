@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-spin-slow: spin 12s linear infinite;
+  --color-slate-750: #222f43;
+  --color-slate-850: #131e31;
+  --color-slate-950: #070a13;
+}
+
+/* Custom CSS variables for extra colors */
+:root {
+  --rose-650: #d0113a;
+  --red-650: #be123c;
+  --indigo-650: #4f46e5;
+  --slate-650: #475569;
+  --slate-450: #94a3b8;
+  --slate-455: #94a3b8;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom classes for theme variables */
+.bg-rose-650 { background-color: var(--rose-650); }
+.bg-red-650 { background-color: var(--red-650); }
+.text-rose-650 { color: var(--rose-650); }
+.text-slate-650 { color: var(--slate-650); }
+.text-slate-450 { color: var(--slate-450); }
+.text-slate-455 { color: var(--slate-455); }
+.bg-slate-850 { @apply bg-slate-800; } /* Fallback */
+.dark .bg-slate-850 { background-color: var(--color-slate-850); }
+.dark .border-slate-750 { border-color: var(--color-slate-750); }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-800 rounded-full hover:bg-slate-400 dark:hover:bg-slate-700;
+}
+
+/* Custom Leaflet overrides using standard CSS (no @apply !important) */
+.leaflet-container {
+  font-family: inherit !important;
+}
+
+.leaflet-bar {
+  border: 0 !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+}
+
+.leaflet-bar a {
+  background-color: #ffffff !important;
+  color: #334155 !important;
+  border-color: #e2e8f0 !important;
+  transition: all 0.2s !important;
+}
+
+html.dark .leaflet-bar a {
+  background-color: #131e31 !important;
+  color: #cbd5e1 !important;
+  border-color: #222f43 !important;
+}
+
+.leaflet-bar a:hover {
+  background-color: #f8fafc !important;
+}
+
+html.dark .leaflet-bar a:hover {
+  background-color: #1e293b !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+  padding: 4px !important;
+}
+
+html.dark .leaflet-popup-content-wrapper {
+  background-color: #131e31 !important;
+  border: 1px solid #222f43 !important;
+  color: #f8fafc !important;
+}
+
+.leaflet-popup-tip {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+html.dark .leaflet-popup-tip {
+  background-color: #131e31 !important;
+  border: 1px solid #222f43 !important;
+}
+
+.leaflet-popup-close-button {
+  color: #94a3b8 !important;
+  padding: 4px !important;
+  border-radius: 0.5rem !important;
+  transition: all 0.15s !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #f43f5e !important;
+  background-color: #f1f5f9 !important;
+}
+
+html.dark .leaflet-popup-close-button:hover {
+  background-color: #1e293b !important;
+}
+
+/* Custom DivIcon Animations */
+.custom-leaflet-marker {
+  background: none;
+  border: none;
+}
+
+.custom-leaflet-marker-member {
+  background: none;
+  border: none;
+}
+
+/* Custom Animations */
+@keyframes pulse-radar {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-radar {
+  animation: pulse-radar 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+input[type="password"] {
+  font-family: 'Courier New', Courier, monospace;
+}
